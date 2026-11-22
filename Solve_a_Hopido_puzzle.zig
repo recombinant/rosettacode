@@ -84,11 +84,10 @@ fn solve(
 }
 
 fn hops() [8][2]isize {
-    const hops_data: [8][2]isize = .{
+    return .{
         .{ -3, 0 },  .{ 3, 0 },  .{ 0, -3 }, .{ 0, 3 },
         .{ -2, -2 }, .{ -2, 2 }, .{ 2, -2 }, .{ 2, 2 },
     };
-    return hops_data;
 }
 
 const Board = struct {
