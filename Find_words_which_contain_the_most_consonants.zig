@@ -34,11 +34,8 @@ pub fn main(init: std.process.Init) !void {
                 => continue,
             }
         };
-        const gop = try map.getOrPut(gpa, count);
-        if (!gop.found_existing)
-            gop.value_ptr.* = .empty;
-
-        try gop.value_ptr.append(gpa, word);
+        const entry = try map.getOrPutValue(gpa, count, .empty);
+        try entry.value_ptr.append(gpa, word);
     }
 
     // sort counts ascending

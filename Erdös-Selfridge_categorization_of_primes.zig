@@ -133,11 +133,8 @@ const ErdosSelfridge = struct {
             const prime = pair.prime;
             const category = self.getCategory(i);
 
-            const gop = primes_by_category.getOrPut(allocator, category) catch unreachable;
-            if (!gop.found_existing)
-                gop.value_ptr.* = .empty;
-
-            gop.value_ptr.append(allocator, prime) catch unreachable;
+            const entry = primes_by_category.getOrPutValue(allocator, category, .empty) catch unreachable;
+            entry.value_ptr.append(allocator, prime) catch unreachable;
         }
         return primes_by_category;
     }

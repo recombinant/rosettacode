@@ -44,17 +44,12 @@ fn createInventorySequence(allocator: Allocator, max_term: usize) ![]usize {
     try inventory.put(0, 1);
 
     while (result.items.len == 0 or result.items[result.items.len - 1] < max_term) {
-        const gop1 = try inventory.getOrPut(term);
-        if (!gop1.found_existing)
-            gop1.value_ptr.* = 0;
-        const count = gop1.value_ptr.*;
+        const entry = try inventory.getOrPutValue(term, 0);
+        const count = entry.value_ptr.*;
         term = if (count == 0) 0 else term + 1;
 
-        const gop2 = try inventory.getOrPut(count);
-        if (gop2.found_existing)
-            gop2.value_ptr.* += 1
-        else
-            gop2.value_ptr.* = 1;
+        const value = inventory.get(count) orelse 0;
+        try inventory.put(count, value + 1);
 
         try result.append(allocator, count);
     }

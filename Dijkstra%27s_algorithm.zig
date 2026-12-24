@@ -65,9 +65,7 @@ const Graph = struct {
             try g.vertices.put(allocator, src, {});
             try g.vertices.put(allocator, dst, {});
 
-            const gop = try g.neighbours.getOrPut(allocator, src);
-            if (!gop.found_existing)
-                gop.value_ptr.* = .empty;
+            const gop = try g.neighbours.getOrPutValue(allocator, src, .empty);
             try gop.value_ptr.append(allocator, .{ dst, cost });
         }
         return g;

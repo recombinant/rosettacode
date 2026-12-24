@@ -192,10 +192,8 @@ const Search = struct {
             table.deinit();
         }
         for (sums.items, numbers.items) |s, num| {
-            const gop = try table.getOrPut(s);
-            if (!gop.found_existing)
-                gop.value_ptr.* = .empty;
-            try gop.value_ptr.append(allocator, num);
+            const entry = try table.getOrPutValue(s, .empty);
+            try entry.value_ptr.append(allocator, num);
         }
 
         return table;

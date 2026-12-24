@@ -77,13 +77,11 @@ const Graph = struct {
     }
     /// the graph with the edge from a to b added, once
     fn joined(self: *Graph, a: u8, b: u8) !void {
-        const gop = try self.g.getOrPut(a);
-        if (!gop.found_existing) {
-            gop.value_ptr.* = .empty;
-        } else if (std.mem.findScalar(u8, gop.value_ptr.*.items, b) != null) {
+        const entry = try self.g.getOrPutValue(a, .empty);
+        if (std.mem.findScalar(u8, entry.value_ptr.*.items, b) != null) {
             return;
         }
-        try gop.value_ptr.*.append(self.allocator, b);
+        try entry.value_ptr.*.append(self.allocator, b);
     }
     /// the vertex of vs with the most neighbours, the first of them on a tie
     fn findPivotOf(self: *const Graph, vs: []const u8) u8 {
