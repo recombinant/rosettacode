@@ -20,11 +20,8 @@ pub fn main(init: std.process.Init) !void {
 
     var word_it: WordIterator = .init(text);
     while (word_it.next()) |word| {
-        const gop = try map.getOrPut(gpa, word);
-        if (gop.found_existing)
-            gop.value_ptr.* += 1
-        else
-            gop.value_ptr.* = 0;
+        const entry = try map.getOrPutValue(gpa, word, 0);
+        entry.value_ptr.* += 1;
     }
 
     const counts = try gpa.alloc(u32, map.values().len);

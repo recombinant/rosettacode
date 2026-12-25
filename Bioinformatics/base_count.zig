@@ -40,11 +40,8 @@ pub fn main(init: std.process.Init) !void {
     var basemap: std.AutoArrayHashMapUnmanaged(u8, u64) = .empty;
     defer basemap.deinit(gpa);
     for (b) |d| {
-        const gop = try basemap.getOrPut(gpa, d);
-        if (gop.found_existing)
-            gop.value_ptr.* += 1
-        else
-            gop.value_ptr.* = 1;
+        const entry = try basemap.getOrPutValue(gpa, d, 0);
+        entry.value_ptr.* += 1;
     }
     // ----------------------------------------------------
     const bases = try gpa.dupe(u8, basemap.keys());

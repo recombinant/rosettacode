@@ -71,11 +71,8 @@ pub fn main(init: std.process.Init) !void {
             clear(gpa, &anaprimes);
         }
         const key = calcSignature(@TypeOf(p), p);
-        const gop = try anaprimes.getOrPut(gpa, key);
-        if (!gop.found_existing)
-            gop.value_ptr.* = .empty;
-
-        try gop.value_ptr.append(gpa, p);
+        const entry = try anaprimes.getOrPutValue(gpa, key, .empty);
+        try entry.value_ptr.append(gpa, p);
     }
 
     std.log.info("processed in {f}", .{t0.untilNow(io, .real)});

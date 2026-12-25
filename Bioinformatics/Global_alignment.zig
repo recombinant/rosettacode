@@ -142,11 +142,8 @@ fn printCounts(allocator: Allocator, io: Io, sequence: []const u8) !void {
     var base_map: std.AutoArrayHashMapUnmanaged(u8, u64) = .empty;
     defer base_map.deinit(allocator);
     for (sequence) |base| {
-        const gop = try base_map.getOrPut(allocator, base);
-        if (gop.found_existing)
-            gop.value_ptr.* += 1
-        else
-            gop.value_ptr.* = 1;
+        const entry = try base_map.getOrPutValue(allocator, base, 0);
+        entry.value_ptr.* += 1;
     }
     // ----------------------------------------------------
     const bases = [_]u8{ 'A', 'C', 'G', 'T' };

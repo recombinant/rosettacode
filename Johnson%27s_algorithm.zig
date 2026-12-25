@@ -130,10 +130,8 @@ pub fn applyJohnsonsAlgorithm(allocator: Allocator, graph: []const []const f64) 
             std.log.warn("invalid hValues detected by the Bellman-Ford Algorithm.\n", .{});
 
         const reweight = edge.weight + values[edge.u] - values[edge.v];
-        const gop = reweighted_adjacencies.getOrPut(edge.u) catch @panic("OOM");
-        if (!gop.found_existing)
-            gop.value_ptr.* = .empty;
-        gop.value_ptr.append(allocator, .{ .v = edge.v, .weight = reweight }) catch @panic("OOM");
+        const entry = reweighted_adjacencies.getOrPutValue(edge.u, .empty) catch @panic("OOM");
+        entry.value_ptr.append(allocator, .{ .v = edge.v, .weight = reweight }) catch @panic("OOM");
     }
 
     // Step 4: Invoke Dijkstra's Algorithm starting from each vertex on the reweighted graph
